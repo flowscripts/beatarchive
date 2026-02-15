@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BeatArchive</title>
+
+<style>
+/* --- Global Retro 2000s Look --- */
+html, body {
+    min-height: 100%;
+    background: linear-gradient(0deg, rgb(129,129,129) 0%, rgb(224,224,224) 100%);
+    overflow-x: hidden;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    font-size: 17px;
+    color: #000;
+    background: transparent;
+}
+a { color: #003399; text-decoration: none; font-size: 17px; }
+a:hover { text-decoration: underline; }
+
+/* --- Top Strip --- */
+#top-strip {
+    width: 100%;
+    font-size: 17px;
+    background: linear-gradient(to bottom, #fdfdfd, #c0c0c0);
+    border-bottom: 1px solid #808080;
+    padding: 6px 10px;
+    box-sizing: border-box;
+}
+
+/* --- Page Container --- */
+#page {
+    width: 960px;
+    max-width: 100%;
+    margin: 10px auto 20px auto;
+    background: #f3f3f3;
+    border: 1px solid #808080;
+    box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* --- Header --- */
+#header {
+    background: linear-gradient(to bottom, #f9f9f9, #d9d9d9);
+    border-bottom: 1px solid #b0b0b0;
+    padding: 12px;
+}
+#header-title {
+    font-size: 25px;
+    font-weight: bold;
+    color: #003366;
+    text-shadow: 1px 1px 0 #ffffff;
+    line-height: 1.2;
+}
+#header-subtitle {
+    font-size: 18px;
+    color: #555;
+    margin-top: 2px;
+    margin-left: 5px;
+}
+
+/* --- Layout --- */
+#content-area {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    overflow: hidden;
+}
+#sidebar {
+    width: 240px;
+    min-width: 240px;
+    border-right: 1px solid #c0c0c0;
+    background: linear-gradient(to bottom, #f7f7f7, #dfdfdf);
+    padding: 10px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+.maindiv {
+    flex: 1;
+    padding: 14px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    word-wrap: break-word;
+    box-sizing: border-box;
+}
+
+/* --- Boxes --- */
+.box {
+    margin-bottom: 12px;
+    border: 1px solid #b0b0b0;
+    background: linear-gradient(to bottom, #ffffff, #e8e8e8);
+}
+.box-header {
+    background: linear-gradient(to bottom, #e8edf2, #ccd5e0);
+    border-bottom: 1px solid #b0b7c0;
+    padding: 5px 6px;
+    font-weight: 600;
+    font-size: 18px;
+    color: #003366;
+}
+.box-body {
+    padding: 6px;
+    font-size: 18px;
+    color: #222;
+}
+
+/* --- Search --- */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #a0a0a0;
+    background: #fbfbfb;
+    padding: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.search-box input {
+    flex: 1;
+    border: 1px solid #a0a0a0;
+    padding: 4px 5px;
+    font-size: 17px;
+    min-width: 0;
+}
+.search-button {
+    border: 1px solid #808080;
+    background: linear-gradient(to bottom, #fdfdfd, #d0d0d0);
+    font-size: 17px;
+    padding: 3px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.search-button:hover {
+    background: linear-gradient(to bottom, #fdfdfd, #ececec);
+    color: #0011ff;
+}
+
+/* --- Song List --- */
+.song-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #d0d0d0;
+    font-size: 17px;
+}
+.song-item:last-child {
+    border-bottom: none;
+}
+.song-item a {
+    display: inline-block;
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+/* --- Article --- */
+.article-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #003366;
+    margin-bottom: 4px;
+}
+.article-meta {
+    font-size: 18px;
+    color: #474747;
+    border-bottom: 1px solid #c0c0c0;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+/* --- Footer --- */
+.footer-bar {
+    border-top: 1px solid #c0c0c0;
+    background: linear-gradient(to top, #e0e0e0, #f6f6f6);
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #555;
+    text-align: right;
+    margin-top: auto;
+}
+.footer-bar a { color: #111; }
+
+/* --- Responsive --- */
+@media (max-width: 760px) {
+    #content-area { flex-direction: column; }
+    #sidebar { width: 100%; min-width: unset; border-right: none; border-bottom: 1px solid #c0c0c0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="top-strip">BeatArchive</div>
+
+<div id="page">
+
+    <div id="header">
+        <div id="header-title"><img width="300px" src="https://i.ibb.co/zWtVSvcm/w233228er.png" alt="BeatArchive"></div>
+        <div id="header-subtitle">Hyperpop • Phonk • Remixes</div>
+    </div>
+
+    <div id="content-area">
+
+        <!-- SIDEBAR -->
+        <div id="sidebar">
+
+            <div class="box">
+                <div class="box-header">Search Songs</div>
+                <div class="box-body">
+                    <div class="search-box">
+                        <input id="searchInput" type="text" placeholder="Search...">
+                        <button class="search-button" id="searchButton">Go</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-header">Actions</div>
+                <div class="box-body">
+                    <button class="search-button" id="openAllButton" style="width:100%;">Open All Songs</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="maindiv">
+
+            <div class="article-title">Song Library</div>
+            <div class="article-meta">Click any song to open it in a new tab.</div>
+
+            <div id="songList">
+
+
+
+
+
+<div class="song-item" data-title="tuv - replace">
+     <a href="https://www.youtube.com/watch?v=F9AOJu6EoYU" target="_blank">tuv - replace</a>
+</div>
+
+<div class="song-item" data-title="FAL - New Jeans Jersey Remix">
+ <a href="https://www.youtube.com/watch?v=i66MQyYuiHM" target="_blank">FAL - New Jeans Jersey Remix</a>
+</div>
+
+            
+
+<div class="song-item" data-title="Clovis Reyes - Fluxxwave">
+<a href="https://www.youtube.com/watch?v=ti-1iCKXDlw" target="_blank">Clovis Reyes - Fluxxwave</a>
+</div>
+
+<div class="song-item" data-title="Valence - BAD HAPPENING FUNK (Super Slowed)">
+    <a href="https://www.youtube.com/watch?v=q2bwqtkd4NA" target="_blank">Valence - BAD HAPPENING FUNK (Super Slowed)</a>
+</div>
+
+<div class="song-item" data-title="DJ VETA3 - SENTANU DELI (Ultra Slowed)">
+    <a href="https://www.youtube.com/watch?v=uJQim9nZVwo" target="_blank">DJ VETA3 - SENTANU DELI (Ultra Slowed)</a>
+</div>
+
+<div class="song-item" data-title="Cartoon, Jéja - On & On (feat. Daniel Levi)">
+    <a href="https://www.youtube.com/watch?v=K4DyBUG242c" target="_blank">Cartoon, Jéja - On & On (feat. Daniel Levi)</a>
+</div>
+
+<div class="song-item" data-title="INTERWORLD - METAMORPHOSIS">
+    <a href="https://www.youtube.com/watch?v=NS9z2QHcZdY" target="_blank">INTERWORLD - METAMORPHOSIS</a>
+</div>
+
+<div class="song-item" data-title="From The Start (Super Slowed)">
+    <a href="https://www.youtube.com/watch?v=9dxczRP4wRY" target="_blank">From The Start (Super Slowed)</a>
+</div>
+
+<div class="song-item" data-title="Diamondz n Roses (Back It Up!)">
+    <a href="https://www.youtube.com/watch?v=TVQ5oPBpBkE" target="_blank">Diamondz n Roses (Back It Up!)</a>
+</div>
+
+<div class="song-item" data-title="Vessel - Red Sex (Slowed)">
+    <a href="https://www.youtube.com/watch?v=BzptnWIg1Bk" target="_blank">Vessel - Red Sex (Slowed)</a>
+</div>
+
+<div class="song-item" data-title="mofe - Prince Of Egypt (Lyrics)">
+    <a href="https://www.youtube.com/watch?v=T77jJis79Eg" target="_blank">mofe - Prince Of Egypt (Lyrics)</a>
+</div>
+
+<div class="song-item" data-title="SUKA. - GOZALO (Slowed)">
+    <a href="https://www.youtube.com/watch?v=FMXMeGaTyC8" target="_blank">SUKA. - GOZALO (Slowed)</a>
+</div>
+
+<div class="song-item" data-title="DJ AURAXÉ - DARK AGE FUNK">
+    <a href="https://www.youtube.com/watch?v=2KOtXbxj4RU" target="_blank">DJ AURAXÉ - DARK AGE FUNK</a>
+</div>
+
+<div class="song-item" data-title="KHAOS - Montagem Supersonic (Ultra Slowed)">
+    <a href="https://www.youtube.com/watch?v=8WiWXxWLOcg" target="_blank">KHAOS - Montagem Supersonic (Ultra Slowed)</a>
+</div>
+
+<div class="song-item" data-title="UDIENNX - ACIDO III (Slowed)">
+    <a href="https://www.youtube.com/watch?v=Vq2cqY4vBkI" target="_blank">UDIENNX - ACIDO III (Slowed)</a>
+</div>
+
+<div class="song-item" data-title="TIKI TIKI (SLOWED)">
+    <a href="https://www.youtube.com/watch?v=8OCpju8d1wU" target="_blank">TIKI TIKI (SLOWED)</a>
+</div>
+
+<div class="song-item" data-title="Mitski - Washing Machine Heart (Slowed + Reverb)">
+    <a href="https://www.youtube.com/watch?v=ppzQHLJaYIQ" target="_blank">Mitski - Washing Machine Heart (Slowed + Reverb)</a>
+</div>
+
+<div class="song-item" data-title="KIXIA, KREZUS - HOMAGE FUNK">
+    <a href="https://www.youtube.com/watch?v=Qz7emaqE8UQ" target="_blank">KIXIA, KREZUS - HOMAGE FUNK</a>
+</div>
+
+<div class="song-item" data-title="Lilithzplug - CLEARED Remix (Slowed + Clean)">
+    <a href="https://www.youtube.com/watch?v=kEGMWKbWh80" target="_blank">Lilithzplug - CLEARED Remix (Slowed + Clean)</a>
+</div>
+
+<div class="song-item" data-title="TheFatRat - Xenogenesis">
+    <a href="https://www.youtube.com/watch?v=3_-a9nVZYjk" target="_blank">TheFatRat - Xenogenesis</a>
+</div>
+
+
+
+
+
+
+
+
+            </div> <!--SONGLIST DIV END-->
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="footer-bar">
+        I do not own any of these songs.
+    </div>
+
+</div>
+
+<script>
+// --- SEARCH BUTTON ---
+document.getElementById("searchButton").onclick = function () {
+    const input = document.getElementById("searchInput");
+    const term = input.value.trim().toLowerCase();
+    const items = document.querySelectorAll(".song-item");
+
+    if (term === "") {
+        items.forEach(item => item.style.display = "");
+        return;
+    }
+
+    items.forEach(item => {
+        const title = item.getAttribute("data-title").toLowerCase();
+        item.style.display = title.includes(term) ? "" : "none";
+    });
+};
+
+// --- ENTER KEY SEARCH ---
+document.getElementById("searchInput").addEventListener("keyup", function (e) {
+    if (e.key === "Enter") {
+        document.getElementById("searchButton").click();
+    }
+});
+
+// --- OPEN ALL VISIBLE SONGS ---
+document.getElementById("openAllButton").onclick = function () {
+    const items = document.querySelectorAll(".song-item");
+
+    items.forEach(item => {
+        if (item.style.display !== "none") {
+            const link = item.querySelector("a");
+            if (link) window.open(link.href, "_blank");
+        }
+    });
+};
+
+</script>
+
+</body>
+</html>
